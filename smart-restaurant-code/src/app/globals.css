@@ -1,7 +1,0 @@
-@import "tailwindcss";
-
-:root { color-scheme: light; }
-html { scroll-behavior: smooth; }
-body { font-family: "Hind Siliguri", system-ui, sans-serif; background: #fff; color: #0b1a33; }
-:focus-visible { outline: 3px solid #34d399; outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
