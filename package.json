@@ -17,6 +17,7 @@
     "@fontsource/hind-siliguri": "6.0.0",
     "@prisma/adapter-pg": "6.19.3",
     "@prisma/client": "6.19.3",
+    "argon2": "^0.45.3",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "lucide-react": "1.96.0",
@@ -40,5 +41,8 @@
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
+  },
+  "allowScripts": {
+    "argon2@0.45.3": true
   }
 }
