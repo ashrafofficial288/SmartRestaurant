@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { hashPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 
+import { tooMany } from "@/lib/rate-limit";
+
 export const runtime = "nodejs";
 
 const registrationSchema = z.object({
@@ -15,6 +17,9 @@ const registrationSchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const blocked = tooMany(request, "register", 5);
+  if (blocked) return blocked;
+
   try {
     const body = await request.json();
     const validation = registrationSchema.safeParse(body);

@@ -25,11 +25,13 @@ export default async function Home() {
             <div className="pb-16">
               <h1 className="text-4xl font-bold leading-tight sm:text-6xl">From the table to the kitchen, one scan.</h1>
               <p className="mt-5 max-w-md text-lg text-slate-300">
-                We are building a website, QR menu and order screen for restaurants in Bangladesh. Registration is not open yet.
+                We are building a website, QR menu and order screen for restaurants in Bangladesh. Registration is now open.
               </p>
               <a href="#plans" className="mt-8 inline-block rounded-md bg-emerald-500 px-6 py-3 font-semibold text-[#0b1a33]">
                 See planned pricing
               </a>
+              <a href="/register" className="ml-4 underline">Register</a>
+              <a href="/login" className="ml-4 underline">Log in</a>
             </div>
             <div aria-hidden className="mx-auto w-56 rounded-t-[2rem] bg-white px-6 pb-8 pt-6 text-center text-[#0b1a33]">
               <p className="text-5xl font-bold">৪</p>

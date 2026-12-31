@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/auth/password";
 import { createSession } from "@/lib/auth/session";
 
+import { tooMany } from "@/lib/rate-limit";
+
 export const runtime = "nodejs";
 
 const schema = z.object({
@@ -12,6 +14,9 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  const blocked = tooMany(request, "login", 10);
+  if (blocked) return blocked;
+
   try {
     const validation = schema.safeParse(await request.json());
 

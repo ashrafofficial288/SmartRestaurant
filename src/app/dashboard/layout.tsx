@@ -9,7 +9,7 @@ export default async function DashboardLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+  if (!user) redirect("/login");
 
   return (
     <DashboardShell

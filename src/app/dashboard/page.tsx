@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const user = await getCurrentUser();
 
-  if (!user) redirect("/");
+  if (!user) redirect("/login");
 
   if (user.platformRole === "SUPER_ADMIN") {
     redirect("/dashboard/platform");
